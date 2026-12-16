@@ -1,0 +1,113 @@
+Wait Statements:
+
+--> Wait statements in Playwright are used to make the test wait until a particular condition is satisfied or a specified amount of time has passed before performing the next action.
+
+There are three commonly discussed types of waits:
+
+1. Auto-Wait:
+
+Definition: Auto-wait is a built-in Playwright feature that automatically waits for an element to become ready before performing an action.
+
+Example:
+await page.getByRole("button", { name: "Login" }).click();
+
+
+2. Hard-Coded Wait:
+
+Definition: A hard-coded wait pauses test execution for a fixed amount of time, regardless of whether the element is ready.
+
+Example:
+await page.waitForTimeout(5000);
+
+Note: Avoid hard-coded waits in normal test automation because they can make tests slow and unreliable.
+
+
+3. Explicit Wait:
+
+Definition: An explicit wait makes the test wait for a specific condition, such as an element becoming visible or a URL changing, before continuing execution.
+
+Example:
+await page.getByText("Welcome").waitFor({ state: "visible" });
+
+
+Types of Explicit Waits:
+
+Explicit waits are commonly divided into two types:
+
+1. Element-Based Wait:
+
+Definition: Element-based wait is used to make the test wait until a specific web element reaches a required state, such as becoming visible, hidden, or attached to the DOM.
+
+Example
+--> await page.locator("#login").waitFor({ state: "visible" });
+
+
+2. Page-Based Wait:
+
+Definition: Page-based wait is used to make the test wait for a specific page event or condition, such as a URL change, page navigation, or a particular load state.
+
+
+--> Wait for LoadState():
+
+--> await page.waitForLoadState("load");
+--> It waits for a specified page-level event or condition before continuing execution.
+
+
+--> Wait for Event():
+
+--> waitForEvent() is a Playwright method used to wait for a specific event to occur, such as opening a new page, downloading a file, or receiving a popup, before continuing test execution.
+
+-->  It waits for a particular event to happen and then allows the test to continue.
+
+
+import { test } from "@playwright/test";
+
+test("Wait for popup", async ({ page }) => {
+  await page.goto("https://example.com");
+
+  const popupPromise = page.waitForEvent("popup");
+
+  await page.getByText("Open popup").click();
+
+  const popup = await popupPromise;
+
+  console.log(await popup.title());
+});
+
+
+--> Wait for the popup event():
+
+const popupPromise = page.waitForEvent("popup");
+This is the most important line.
+
+- page.waitForEvent("popup") starts waiting for a new popup page opened by the current page.
+- "popup" specifies the event Playwright should wait for.
+- popupPromise stores the promise that will resolve when the popup opens.
+
+Important: This line does not immediately open a popup. It sets up the wait for the popup event.
+
+
+Get the popup page
+
+const popup = await popupPromise;
+This waits until the popup event occurs and assigns the resulting Page object to popup.
+
+You can now interact with the popup separately from the original page.
+
+
+How waitForEvent() works:
+
+1. Set up the event listene
+- page.waitForEvent("popup")
+
+2. Perform the triggering action
+- Click the button or link
+
+3. Popup opens
+- The promise resolves with the popup's Page object
+
+4. Interact with the popup
+- Read its title, locate elements, or perform actions
+
+--> waitForEvent() tells Playwright to wait for something specific to happen. You set up the wait first, perform the action that triggers the event, and then use the result.
+

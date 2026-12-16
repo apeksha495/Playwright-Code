@@ -1,0 +1,150 @@
+Playwright - Introduction
+
+--> Playwright is an open-source automation framework developed by Microsoft for testing and automating modern web applications.
+
+--> It allows us to automate web browsers such as Chromium, Firefox, and WebKit using programming languages like JavaScript, TypeScript, Python, Java, and .NET.
+
+--> Playwright is mainly used for end-to-end (E2E) testing, functional testing, UI testing, browser automation, and web application testing.
+
+
+What is Playwright?
+Playwright is a browser automation framework that allows us to write scripts to interact with web applications automatically.
+
+Using Playwright, we can perform actions such as:
+
+Open a web browser
+Navigate to a URL
+Enter text into input fields
+Click buttons and links
+Select values from dropdowns
+Upload and download files, etc..
+
+--------------------------------------------------------------------------------------------------------------------
+
+Why do we use Playwright?
+Manual testing requires a tester to repeatedly perform the same actions.
+
+For example:
+- Open application Enter username Enter password Click Login Verify dashboard Logout
+
+- If we need to perform this test 100 times, doing it manually takes a lot of time.
+
+With Playwright, we can automate the entire workflow and execute it repeatedly.
+
+Therefore, Playwright helps us to:
+- Reduce manual testing effort
+- Save testing time
+- Automate repetitive tasks
+
+--------------------------------------------------------------------------------------------------------------------
+
+Playwright vs Selenium
+Both Playwright and Selenium are browser automation tools, but they have different architectures and features.
+
+Selenium is one of the oldest and most widely used browser automation frameworks.
+
+Playwright is a newer framework designed specifically for modern web applications.
+
+Some important differences:
+
+Selenium:
+
+Supports multiple browsers
+Uses WebDriver-based architecture
+Has been widely used for many years
+Supports many programming languages
+Requires more explicit synchronization in many situations
+Playwright:
+
+Supports Chromium, Firefox, and WebKit
+Provides automatic waiting
+Supports modern web application features
+Supports multiple browser contexts
+Supports parallel test execution
+Provides built-in test runner features
+Provides built-in tracing, screenshots, and video capabilities
+
+
+--------------------------------------------------------------------------------------------------------------------
+Advanced Features:
+
+1. Auto-waiting:
+
+--> Auto-waiting in Playwright means Playwright automatically waits for an element to be ready before performing an action.
+
+For example:
+await page.getByRole('button', { name: 'Login' }).click();
+--> Playwright automatically waits for the Login button to be visible, enabled, stable, and ready to receive the click.
+
+
+In short:
+Auto-waiting = Playwright waits automatically until the element is ready.
+
+
+2. Built-in Test Runner:
+
+--> Built-in Test Runner in Playwright means Playwright provides its own tool to create, execute, and manage automated tests without needing a separate testing framework.
+
+It provides features like:
+
+Running tests
+Assertions
+Parallel execution
+Test reports
+Screenshots and videos
+Retries for failed tests
+Fixtures
+In short:
+
+Built-in Test Runner = A testing tool provided by Playwright to write, run, and manage automated tests.
+
+
+3. Built-in Reports:
+
+--> Built-in Reports in Playwright means Playwright automatically provides test execution results after running tests.
+
+The report shows information like:
+
+Which tests passed
+Which tests failed
+Execution time
+Error details
+Test steps
+In short:
+
+Built-in Reports = Playwright's feature to show and analyze test execution results.
+
+
+4. Tracing and debugging:
+
+--> Tracing and Debugging in Playwright means Playwright records detailed information about test execution so we can find out why a test failed.
+
+Tracing can capture:
+
+Test actions
+Screenshots
+DOM snapshots
+Network requests
+Errors
+Debugging helps us inspect these details and identify the exact step where the test failed.
+
+In short:
+
+Tracing = Records what happened during test execution.
+
+Debugging = Helps us find and fix the reason for test failure.
+
+
+5. Built-in Assertions:
+
+--> Built-in Assertion in Playwright means Playwright provides ready-made methods to verify whether the actual result matches the expected result.
+
+Example:
+
+await expect(page).toHaveTitle('Home Page');
+
+This checks whether the page title is "Home Page".
+
+In short:
+
+Built-in Assertion = Playwright's feature to verify expected results in tests.
