@@ -14,5 +14,5 @@ test("browserfixture",async({browser})=>{
 test.only("browserName",async({browser,browserName})=>{
     let context=await browser.newContext()
     let page=await context.newPage()
-    await page.goto("http")
+    await page.goto("https://www.flipkart.com/")
 })

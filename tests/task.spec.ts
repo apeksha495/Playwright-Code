@@ -6,7 +6,7 @@ test.only("flipkart",async({page})=>{
     await page.locator('//span[@role="button"]').click()
     await page.locator('(//input[@class="nw1UBF v1zwn26"])[1]').fill("samsung")
     await page.locator('//button[@type="submit"]').click()
-for(let i=0;i<=24;i++){
+for(let i=0;i<24;i++){
     let product=await page.locator(`(//div[@class="RG5Slk"])[${i+1}]`).textContent()
     let price=await page.locator(`(//div[@class="hZ3P6w DeU9vF"])[${i+1}]`).textContent()
     console.log(` ${product} => ${price}`);
@@ -14,9 +14,6 @@ for(let i=0;i<=24;i++){
 
 }   
 })
-
-
-
 
 
 //Task2
