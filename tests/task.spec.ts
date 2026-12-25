@@ -14,8 +14,6 @@ for(let i=0;i<24;i++){
 
 }   
 })
-
-
 //Task2
 test("Pro-Kabbadi",async({page})=>{
 
